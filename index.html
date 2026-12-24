@@ -264,13 +264,14 @@
             margin-bottom: 0.75rem;
             border-radius: 6px;
             overflow: hidden;
-            background: #000;
+            background: #ffffff;
+            border: 1px solid var(--gray-border);
         }
         .main-video-wrapper video {
             width: 100%;
             height: auto;
-            max-height: 300px;
-            object-fit: cover;
+            max-height: 420px;
+            object-fit: contain;
             display: block;
         }
         .media-row {
@@ -286,8 +287,8 @@
         }
         .media-item img {
             width: 100%;
-            height: 220px;
-            object-fit: cover;
+            height: 270px;
+            object-fit: contain;
             display: block;
         }
         .media-caption {
@@ -311,7 +312,7 @@
             margin-bottom: 0.4rem;
             display: block;
         }
-        .project-card h3 {
+        .project-card h4 {
             color: var(--army-green-dark);
             margin-top: 0;
             margin-bottom: 0.6rem;
@@ -336,6 +337,33 @@
         .btn:hover {
             background-color: var(--army-green-dark);
             color: white;
+        }
+        /* Project groups */
+        .project-jump { display: flex; justify-content: center; gap: 0.75rem; margin: 1.25rem 0 0; }
+        .project-jump a { padding: 0.45rem 1.1rem; border: 1px solid var(--army-green); border-radius: 4px; color: var(--army-green-dark); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+        .project-jump a:hover { background: var(--army-green); color: #ffffff; }
+        .project-group { margin-top: 2.25rem; scroll-margin-top: 4.5rem; }
+        .group-title { margin: 0; padding: 0.6rem 1rem; background: var(--army-green); color: #ffffff; border-radius: 6px; font-size: 1.1rem; }
+        .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; margin-bottom: 0.4rem; }
+        .project-meta .project-tag { margin-bottom: 0; }
+        .project-date { font-size: 0.85rem; color: var(--text-muted); }
+        .badge { background: var(--army-green-light); color: var(--army-green-dark); border: 1px solid #c5d1c0; border-radius: 4px; padding: 0 0.5rem; font-size: 0.75rem; font-weight: 700; }
+        .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0 0 1.2rem; }
+        .results div { background: var(--army-green-light); border-radius: 6px; padding: 0.8rem 0.9rem; }
+        .results dd { margin: 0; color: var(--army-green-dark); font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+        .results dt { color: var(--text-muted); font-size: 0.85rem; line-height: 1.45; }
+        /* Phones */
+        @media (max-width: 600px) {
+            nav ul { gap: 1.2rem; padding: 0.9rem 0.75rem; }
+            header h1 { font-size: 2rem; letter-spacing: 2px; }
+            .container { padding: 0 0.75rem; }
+            section { padding: 1.5rem 1rem; }
+            .bio-text { text-align: left; }
+            .media-container { padding: 0.6rem; }
+            .media-row { grid-template-columns: 1fr; }
+            .media-item img { height: auto; }
+            .project-content { padding: 1.25rem; }
+            .results { grid-template-columns: 1fr; }
         }
         /* Contact */
         .contact-info {
@@ -410,7 +438,7 @@
 
                 <div class="skill-group-title">Tools &amp; Active Development</div>
                 <ul class="skills-list learning">
-                    <li>COMSOL Multiphysics (Acoustic Simulation)</li>
+                    <li>COMSOL Multiphysics (Airflow, Heat Transfer &amp; Acoustics)</li>
                     <li>Python (Scientific Computing)</li>
                 </ul>
             </div>
@@ -420,15 +448,52 @@
         <section id="projects">
             <h2>Selected Projects</h2>
             
-            <div class="projects-grid">
-                <!-- Project 1: CFD Card -->
+            <div class="project-jump">
+                <a href="#cfd">CFD (2)</a>
+                <a href="#fea">FEA (1)</a>
+            </div>
+
+            <!-- Add new projects at the top of their group: newest first -->
+            <div class="project-group" id="cfd">
+                <h3 class="group-title">Computational Fluid Dynamics (CFD)</h3>
+                <div class="projects-grid">
+                <!-- COMSOL boiler room -->
+                <div class="project-card">
+                    <div class="media-container">
+                        <div class="media-row">
+                            <div class="media-item">
+                                <img src="images/comsol-temperature-finer.png" alt="COMSOL plot: the inlet jet rises over the boiler to the outlet, and warm air collects behind the boiler">
+                                <div class="media-caption">Air Temperature and Velocity (COMSOL Result)</div>
+                            </div>
+                            <div class="media-item">
+                                <img src="images/comsol-model-setup.svg" alt="Drawing of the room section with inlet, boiler and outlet">
+                                <div class="media-caption">Model Setup (Drawing)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta"><span class="project-tag">COMSOL Multiphysics</span><span class="project-date">December 2026</span><span class="badge">Most recent</span></div>
+                        <h4>2D COMSOL Study of Boiler Room Airflow and Heat</h4>
+                        <p>Built a 2D model of a ventilated room with one boiler, coupling turbulent airflow, heat transfer and rising hot air. The inlet air passes over the boiler, so heat collects in the gap behind it.</p>
+                        <dl class="results">
+                            <div><dd>1.81 °C</dd><dt>outlet air temperature rise, equal to the hand calculation</dt></div>
+                            <div><dd>84 to 89 °C</dd><dt>hottest air, still depends on the mesh</dt></div>
+                            <div><dd>3 meshes</dd><dt>compared, up to 23,565 elements</dt></div>
+                        </dl>
+                        <p class="limit">The mesh study has not yet met its 5% target, and the model is not validated.</p>
+                        <a href="comsol-boiler-room.html" class="btn">View COMSOL Study</a>
+                    </div>
+                </div>
+
+                <!-- Fluent factory floor -->
                 <div class="project-card">
                     <div class="media-container">
                         <div class="main-video-wrapper">
-                            <video controls preload="metadata">
+                            <video controls preload="metadata" poster="images/cfd-airflow-poster.jpg">
                                 <source src="images/cfd-airflow.mp4" type="video/mp4">
                                 Your browser does not support the video tag.
                             </video>
+                            <div class="media-caption">Airflow Pathlines Colored by Temperature, Two Boilers (ANSYS Fluent Result)</div>
                         </div>
                         <div class="media-row">
                             <div class="media-item">
@@ -442,24 +507,35 @@
                         </div>
                     </div>
                     <div class="project-content">
-                        <span class="project-tag">Computational Fluid Dynamics (CFD)</span>
-                        <h3>Industrial Building Floor Thermal Comfort Analysis</h3>
+                        <div class="project-meta"><span class="project-tag">ANSYS Fluent</span><span class="project-date">2024 to 2025</span></div>
+                        <h4>Industrial Building Floor Thermal Environment Analysis</h4>
                         <p>Investigated indoor environmental conditions and airflow patterns using a 3D CFD model in ANSYS Fluent. Evaluated velocity profiles and temperature distributions across single-boiler and double-boiler configurations to identify thermal hotspots and inform ventilation requirements.</p>
+                        <dl class="results">
+                            <div><dd>1.38 °C</dd><dt>outlet air temperature rise, one boiler</dt></div>
+                            <div><dd>2.72 °C</dd><dt>outlet air temperature rise, two boilers</dt></div>
+                            <div><dd>1.4 °C</dd><dt>variation between four points in the room, one boiler</dt></div>
+                        </dl>
+                        <p class="limit">The comparison with site measurements is only partial: the mean was within 0.6 °C, but the pattern across the room did not match.</p>
                         <a href="CFD_Analysis.pdf" class="btn" target="_blank">View CFD Report (PDF)</a>
                     </div>
                 </div>
+                </div>
+            </div>
 
-                <!-- Project 2: FEA Card -->
+            <div class="project-group" id="fea">
+                <h3 class="group-title">Finite Element Analysis (FEA)</h3>
+                <div class="projects-grid">
+                <!-- Fire-tube boilers -->
                 <div class="project-card">
                     <div class="media-container">
                         <div class="media-row" style="margin-bottom: 0.75rem;">
                             <div class="media-item">
-                                <img src="images/fea-flat-end-thermal.jpg" alt="Flat-End Thermal Contour">
-                                <div class="media-caption">Flat-End Thermal Distribution</div>
+                                <img src="images/fea-flat-end-stress.jpg" alt="Von Mises stress plot of the flat-end boiler, scale up to 2,925 MPa">
+                                <div class="media-caption">Flat-End Stress (Scale to 2,925 MPa)</div>
                             </div>
                             <div class="media-item">
-                                <img src="images/fea-dished-end-thermal.jpg" alt="Dished-End Thermal Contour">
-                                <div class="media-caption">Dished-End Thermal Distribution</div>
+                                <img src="images/fea-dished-end-stress.jpg" alt="Von Mises stress plot of the dished-end boiler, scale up to 236 MPa">
+                                <div class="media-caption">Dished-End Stress (Scale to 236 MPa)</div>
                             </div>
                         </div>
                         <div class="media-row">
@@ -474,27 +550,18 @@
                         </div>
                     </div>
                     <div class="project-content">
-                        <span class="project-tag">Finite Element Analysis (FEA) &amp; CAD</span>
-                        <h3>Structural and Thermal Analysis of Fire-Tube Boiler Designs</h3>
+                        <div class="project-meta"><span class="project-tag">SolidWorks Simulation &amp; CAD</span><span class="project-date">2021 to 2023</span></div>
+                        <h4>Structural and Thermal Analysis of Fire-Tube Boiler Designs</h4>
                         <p>Evaluated the structural and thermal performance of fire-tube boilers under operational loads. Performed static FEA in SolidWorks comparing flat-end and dished-end plate configurations under internal pressure and thermal gradients, quantifying von Mises stress concentrations and deflections.</p>
+                        <dl class="results">
+                            <div><dd>236 MPa</dd><dt>maximum stress, dished end (yield strength 283 MPa)</dt></div>
+                            <div><dd>2,925 MPa</dd><dt>maximum stress, flat end, so it fails as modeled</dt></div>
+                            <div><dd>0.81 vs 42.2 mm</dd><dt>maximum displacement, dished end vs flat end</dt></div>
+                        </dl>
+                        <p class="limit">The two stress plots use different color scales, so compare the numbers, not the colors. The analysis is linear, so the flat-end values above yield are indicative only.</p>
                         <a href="FEA_Analysis.pdf" class="btn" target="_blank">View FEA Report (PDF)</a>
                     </div>
                 </div>
-
-                <!-- Project 3: COMSOL Card -->
-                <div class="project-card">
-                    <div class="media-container">
-                        <div class="media-item">
-                            <img src="images/comsol-temperature-finer.png" alt="COMSOL temperature and airflow around the boiler" style="height: auto; max-width: 640px; margin: 0 auto;">
-                            <div class="media-caption">Air Temperature and Velocity (COMSOL, Finer Mesh)</div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-tag">Multiphysics Simulation (COMSOL)</span>
-                        <h3>2D COMSOL Study of Boiler Room Airflow and Heat</h3>
-                        <p>Built a 2D model of a ventilated room with one boiler, coupling turbulent airflow, heat transfer and rising hot air. The 1.81&nbsp;°C air temperature rise matches a hand-calculated energy balance. Heat collects behind the boiler, and the hottest point in the air reaches 84 to 89&nbsp;°C, depending on the mesh. The peak is not yet mesh-independent, and the model is not validated.</p>
-                        <a href="comsol-boiler-room.html" class="btn">View COMSOL Study</a>
-                    </div>
                 </div>
             </div>
         </section>

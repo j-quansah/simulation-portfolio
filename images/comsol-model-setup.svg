@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 520 380" role="img" aria-label="Labelled section of the room: inlet low on the left wall, boiler on the floor near the right wall, outlet high on the right wall" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" fill="#1f2937">
+    <rect x="110" y="30" width="300" height="300" fill="#eef3f8" stroke="#1f2937" stroke-width="2"/>
+    <rect x="272" y="180" width="102" height="150" fill="#fff"/>
+    <path d="M272 330V180H374V330" fill="none" stroke="#b91c1c" stroke-width="4"/>
+    <path d="M110 246V216" stroke="#1d4ed8" stroke-width="7"/><path d="M410 82V50" stroke="#3b4d36" stroke-width="7"/>
+    <g stroke="#1d4ed8" stroke-width="2" fill="none"><path d="M118 231h48m-8-5 8 5-8 5"/></g>
+    <g stroke="#3b4d36" stroke-width="2" fill="none"><path d="M414 66h32m-8-5 8 5-8 5"/></g>
+    <text x="102" y="221" text-anchor="end">Inlet 3 m/s</text><text x="102" y="238" text-anchor="end">28 °C</text><text x="102" y="255" text-anchor="end">0.15 m high</text>
+    <text x="418" y="92">Outlet, 0 Pa</text><text x="418" y="109">0.16 m high</text>
+    <text x="323" y="240" text-anchor="middle">Boiler</text><text x="323" y="258" text-anchor="middle">0.51 × 0.75 m</text>
+    <text x="323" y="168" text-anchor="middle" fill="#b91c1c">500 W/m² on 3 faces</text>
+    <text x="165" y="120">Air, 1.5 × 1.5 m</text>
+    <path d="M110 346H272M374 346H410M110 341v10M272 341v10M374 341v10M410 341v10" stroke="#4b5563" fill="none"/>
+    <text x="191" y="366" text-anchor="middle">0.81 m</text><text x="392" y="366" text-anchor="middle">0.18 m</text>
+</svg>
