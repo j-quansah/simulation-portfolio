@@ -13,7 +13,7 @@ CFD
 1. 2D COMSOL Study of Boiler Room Airflow and Heat (December 2026)
 - Objective: Studied how ventilation air moves around one hot boiler and where heat collects, using a 2D COMSOL Multiphysics model.
 - Scope: Coupled turbulent airflow, heat transfer and buoyancy, with a hand-calculated energy balance and a mesh study. The mesh study has not yet passed its 5% target and the model is not validated.
-- Documentation: [Project page](https://j-quansah.github.io/simulation-portfolio/comsol-boiler-room.html).
+- Documentation: [Project page](https://j-quansah.github.io/simulation-portfolio/comsol-boiler-room.html), [brief COMSOL report](COMSOL_Brief_Report.pdf) and [detailed COMSOL report](COMSOL_Detailed_Report.pdf).
 
 2. Industrial Building Floor Thermal Environment Analysis (CFD)
 - Objective: Investigated indoor environmental conditions and airflow patterns using a 3D CFD model in ANSYS Fluent.
