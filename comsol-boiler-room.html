@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D COMSOL Study of Boiler Room Airflow and Heat | Joseph Quansah</title>
+    <meta name="description" content="A 2D COMSOL Multiphysics model of airflow and heat around a boiler in a ventilated room, with a hand-calculated energy balance and a mesh study.">
+    <style>
+        :root {
+            --army-green: #3b4d36;
+            --army-green-dark: #2a3826;
+            --army-green-light: #e8ede6;
+            --gray-bg: #f3f4f6;
+            --gray-border: #d1d5db;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --card-bg: #ffffff;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--gray-bg);
+            line-height: 1.75;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+        }
+        /* Navigation Bar */
+        nav {
+            background-color: var(--army-green-dark);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            transition: opacity 0.2s;
+        }
+        nav a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+        /* Container & Sections */
+        .container {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        section {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            margin-bottom: 1.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--gray-border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            scroll-margin-top: 4.5rem;
+        }
+        h2 {
+            color: var(--army-green);
+            border-bottom: 2px solid var(--gray-border);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-align: center;
+        }
+        
+        a { color: var(--army-green); }
+        .page-head { background: var(--army-green-dark); color: #fff; padding: 2.75rem 1.5rem; text-align: center; }
+        .page-head h1 { margin: 0 auto 0.6rem; max-width: 760px; font-size: 2rem; font-weight: 600; line-height: 1.25; }
+        .page-head p { margin: 0 auto; max-width: 680px; color: #e5e7eb; }
+        h3 { color: var(--army-green-dark); margin: 1.75rem 0 0.4rem; font-size: 1.05rem; }
+        figure { margin: 1.25rem auto; max-width: 640px; }
+        figure img, figure svg { display: block; width: 100%; height: auto; border: 1px solid var(--gray-border); border-radius: 6px; background: #fff; }
+        figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.5; }
+        .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.5rem 0; }
+        .figures div, .balance div { background: var(--army-green-light); border-radius: 6px; padding: 0.9rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; }
+        .figures strong, .balance strong { display: block; font-size: 1.35rem; color: var(--army-green-dark); }
+        .balance { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0.6rem; align-items: center; margin: 1.25rem 0; }
+        .balance span { font-size: 1.5rem; color: var(--army-green); text-align: center; }
+        .table-wrap { overflow-x: auto; margin: 1rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--gray-border); }
+        th { color: var(--army-green-dark); }
+        td.num, th.num { text-align: right; white-space: nowrap; }
+        li { margin-bottom: 0.5rem; }
+        @media (max-width: 600px) {
+            nav ul { gap: 1.2rem; padding: 0.9rem 0.75rem; }
+            section { padding: 1.4rem 1.1rem; }
+            .container { padding: 0 0.75rem; }
+            .page-head h1 { font-size: 1.5rem; }
+            .figures { grid-template-columns: 1fr; }
+            .balance { grid-template-columns: 1fr; }
+            .balance span { line-height: 1; }
+            th, td { padding: 0.45rem 0.4rem; }
+        }
+            .btn {
+            display: inline-block;
+            background-color: var(--army-green);
+            color: white;
+            padding: 0.5rem 1.1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: var(--army-green-dark);
+            color: white;
+        }
+                footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--gray-border);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#bio">Bio</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-head">
+        <h1>2D COMSOL Study of Boiler Room Airflow and Heat</h1>
+        <p>How ventilation air moves around one hot boiler, and where the heat collects. Built in COMSOL Multiphysics 6.4.</p>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>Summary</h2>
+            <p>This model follows my <a href="CFD_Analysis.pdf">3D ANSYS Fluent study</a> of a scaled factory room. It takes a simplified vertical section through the inlet, one boiler and the outlet, and is a first step beyond that report. It tests how much rising hot air matters, which the report does not discuss, checks the heat balance with a worked hand calculation, and compares three meshes. It does not answer every question the Fluent study left open; those are listed under <a href="#open">Still open</a>.</p>
+            <figure>
+                <img src="images/comsol-temperature-finer.png" width="1600" height="1200" alt="COMSOL plot of air temperature and velocity arrows. The inlet jet rises over the boiler to the outlet, and warm air collects behind the boiler.">
+                <figcaption>COMSOL result, Finer mesh: air temperature (colour) and velocity (arrows). Very slow air has no arrows, so blank areas are not still. The inlet jet lifts over the boiler and leaves through the outlet. The narrow gap behind the boiler is bypassed, so heat collects there.</figcaption>
+            </figure>
+            <div class="figures">
+                <div><strong>1.81 °C</strong>air temperature rise from inlet to outlet, matching the hand calculation</div>
+                <div><strong>84 to 89 °C</strong>hottest point in the air, still depends on the mesh</div>
+                <div><strong>31.6 to 32.1 °C</strong>average air temperature across three meshes</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Model Setup</h2>
+            <figure>
+                <svg viewBox="0 0 520 380" role="img" aria-label="Labelled section of the room: inlet low on the left wall, boiler on the floor near the right wall, outlet high on the right wall" font-family="inherit" font-size="13" fill="#1f2937">
+                    <rect x="110" y="30" width="300" height="300" fill="#eef3f8" stroke="#1f2937" stroke-width="2"/>
+                    <rect x="272" y="180" width="102" height="150" fill="#fff"/>
+                    <path d="M272 330V180H374V330" fill="none" stroke="#b91c1c" stroke-width="4"/>
+                    <path d="M110 246V216" stroke="#1d4ed8" stroke-width="7"/><path d="M410 82V50" stroke="#3b4d36" stroke-width="7"/>
+                    <g stroke="#1d4ed8" stroke-width="2" fill="none"><path d="M118 231h48m-8-5 8 5-8 5"/></g>
+                    <g stroke="#3b4d36" stroke-width="2" fill="none"><path d="M414 66h32m-8-5 8 5-8 5"/></g>
+                    <text x="102" y="221" text-anchor="end">Inlet 3 m/s</text><text x="102" y="238" text-anchor="end">28 °C</text><text x="102" y="255" text-anchor="end">0.15 m high</text>
+                    <text x="418" y="92">Outlet, 0 Pa</text><text x="418" y="109">0.16 m high</text>
+                    <text x="323" y="240" text-anchor="middle">Boiler</text><text x="323" y="258" text-anchor="middle">0.51 × 0.75 m</text>
+                    <text x="323" y="168" text-anchor="middle" fill="#b91c1c">500 W/m² on 3 faces</text>
+                    <text x="165" y="120">Air, 1.5 × 1.5 m</text>
+                    <path d="M110 346H272M374 346H410M110 341v10M272 341v10M374 341v10M410 341v10" stroke="#4b5563" fill="none"/>
+                    <text x="191" y="366" text-anchor="middle">0.81 m</text><text x="392" y="366" text-anchor="middle">0.18 m</text>
+                </svg>
+                <figcaption>Drawing of the model, not a simulation result. The boiler is cut out of the air, and its heat enters through the three red faces.</figcaption>
+            </figure>
+            <div class="table-wrap"><table>
+                <tr><th>Setting</th><th>Value</th><th>Source</th></tr>
+                <tr><td>Room section</td><td>1.5 × 1.5 m</td><td>Fluent report</td></tr>
+                <tr><td>Boiler, inlet and outlet sizes and positions</td><td>As drawn</td><td>Estimated from report images</td></tr>
+                <tr><td>Inlet air</td><td>3 m/s, 28 °C</td><td>Fluent report</td></tr>
+                <tr><td>Boiler heat flux</td><td>500 W/m²</td><td>Fluent report</td></tr>
+                <tr><td>Other walls</td><td>No slip, insulated</td><td>Fluent report</td></tr>
+                <tr><td>Air density, heat capacity, conductivity</td><td>1.225 kg/m³, 1006 J/(kg·K), 0.024 W/(m·K)</td><td>Fluent report</td></tr>
+                <tr><td>Air viscosity</td><td>1.79 × 10⁻⁵ Pa·s</td><td>Assumed</td></tr>
+                <tr><td>Inlet turbulence</td><td>5% intensity, 0.01 m length scale</td><td>Assumed</td></tr>
+            </table></div>
+            <p>The flow is steady and turbulent (inlet Reynolds number about 30,800), solved with the k-ε model and wall functions. Airflow and heat transfer are coupled, and hot air rises through the Boussinesq approximation, which lets density change with temperature only in the gravity force.</p>
+        </section>
+
+        <section>
+            <h2>Checking the Result</h2>
+            <h3>Energy balance by hand</h3>
+            <p>In a steady state, all the boiler heat must leave with the air. For each metre of depth:</p>
+            <div class="balance">
+                <div><strong>1005 W</strong>heat in<br>500 W/m² × 2.01 m of heated face</div>
+                <span>÷</span>
+                <div><strong>555 W/K</strong>air stream<br>1.225 × 3 × 0.15 × 1006</div>
+                <span>=</span>
+                <div><strong>1.81 °C</strong>expected rise<br>COMSOL: 1.81 °C</div>
+            </div>
+            <p>This confirms that the model conserves energy. It does not check the peak temperature, which depends on the local flow and the mesh.</p>
+
+            <h3>Mesh study (not yet passed)</h3>
+            <div class="table-wrap"><table>
+                <tr><th></th><th class="num">Normal</th><th class="num">Fine</th><th class="num">Finer</th></tr>
+                <tr><td>Elements</td><td class="num">3,848</td><td class="num">9,388</td><td class="num">23,565</td></tr>
+                <tr><td>Outlet rise (°C)</td><td class="num">1.81</td><td class="num">1.81</td><td class="num">1.81</td></tr>
+                <tr><td>Peak (°C)</td><td class="num">87.92</td><td class="num">89.44</td><td class="num">83.85</td></tr>
+                <tr><td>Change in peak*</td><td class="num"></td><td class="num">+2.5%</td><td class="num">−9.1%</td></tr>
+                <tr><td>Average (°C)</td><td class="num">31.63</td><td class="num">31.83</td><td class="num">32.13</td></tr>
+                <tr><td>Change in average*</td><td class="num"></td><td class="num">+5.5%</td><td class="num">+7.8%</td></tr>
+            </table></div>
+            <p style="font-size: 0.85rem;">* Change from the previous mesh in the temperature rise above the 28 °C inlet air.</p>
+            <p>The outlet matches the heat balance on every mesh. The peak and average still change by more than my 5% target, so they are not mesh-independent, and I report them as ranges. The Finer result stayed the same when solved again with a solver tolerance ten times stricter, which points to the mesh rather than an unfinished solution. A likely cause is the wall function, a formula that stands in for the thin air layer next to a wall. On the boiler faces the wall resolution is about 11, the lowest value COMSOL allows, while accuracy is best above about 25. This is not proven. A turbulence model that solves the air right up to the wall is a sensible next test.</p>
+
+            <h3>Why rising air matters</h3>
+            <figure>
+                <img src="images/comsol-gravity-off.png" width="563" height="275" alt="COMSOL plot with gravity off, showing an unrealistic temperature of over 2,000 kelvin trapped behind the boiler.">
+                <figcaption>Rejected COMSOL run with gravity off, Normal mesh. Note the scale in thousands of kelvin.</figcaption>
+            </figure>
+            <p>My first run left gravity out. Air trapped behind the boiler reached about 2,200 K, which is not physical. With gravity on, the hot air rises out of the gap and the peak falls to about 88 °C on the same mesh. An early Fine-mesh run also failed the energy balance, giving an outlet rise of 128 °C, so I rejected it and restarted from the Normal-mesh solution.</p>
+        </section>
+
+        <section>
+            <h2>Limitations</h2>
+            <ul>
+                <li><strong>Not validated.</strong> The results have not been compared with measurements of this 2D setup, and they do not predict the full-size factory.</li>
+                <li><strong>Two dimensions.</strong> Air cannot pass around the sides of the boiler as it would in a real room.</li>
+                <li><strong>Wall functions.</strong> They are at their lowest allowed resolution on the boiler faces, so temperatures right beside the boiler are the least certain.</li>
+                <li><strong>Boussinesq approximation.</strong> It is meant for small temperature differences. The hottest air is about 60 °C above the inlet, so its buoyancy is only approximate.</li>
+                <li><strong>No radiation.</strong> A surface this hot would also lose heat by radiation, so the peak is probably overestimated.</li>
+            </ul>
+            <h3 id="open" style="scroll-margin-top: 4.5rem;">Still open from the Fluent study</h3>
+            <p>This model has not yet tested or resolved:</p>
+            <ul>
+                <li>inlet speeds above 3 m/s</li>
+                <li>other vent positions</li>
+                <li>heat loss by radiation</li>
+                <li>the case with two boilers</li>
+                <li>why the Fluent model did not reproduce the measured temperature pattern, in which the air was warmest near the boiler</li>
+            </ul>
+            <a href="index.html#projects" class="btn">Back to projects</a>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Joseph Quansah. Simulation &amp; Engineering Research Portfolio.</p>
+    </footer>
+
+</body>
+</html>
